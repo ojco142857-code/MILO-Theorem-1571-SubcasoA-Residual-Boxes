@@ -1,0 +1,201 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcounter{tablacnt}
+\newcommand{\tablacaption}[1]{%
+  \refstepcounter{tablacnt}%
+  \par\smallskip\noindent{\small\textbf{Tabla \thetablacnt:} #1}\par\medskip}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Demostraci\'on Completa y Autocontenida del Teorema \#1571 de MILO}\\[0.5em]
+{\large Colapso Param\'etrico del Sector $D \le G' < K F$ y Cierres de Cajas Residuales en Subcaso A}\\[0.5em]
+{\small \path{colapso_cajas_residuales_SubcasoA_y_sector_D_le_Gp_c2_8_166}}\\[0.7em]
+{\normalsize Guillermo Antonio Rojas Avil\'es}\\
+{\small MILO, Honda, Tolima, Colombia \quad---\quad \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 22 de diciembre de 2026}
+\end{center}
+
+\section{Introducci\'on y alcance del resultado}
+
+Este documento desarrolla paso a paso, sin omisiones algebraicas, la demostraci\'on completa del Teorema \#1571 del \'Indice Maestro de MILO (Secci\'on 8.166) y de sus cinco motores estructurales. El problema de fondo es la existencia de un cuadrado m\'agico $3\times 3$ estrictamente positivo de nueve cuadrados perfectos distintos ($+z_i^2 > 0$, $z_i \in \mathbb{Z}_{>0}$, primitivos, con las ocho sumas m\'agicas iguales a $3E^2$). Con $N_1$ ($\omega(E)=1$) y $N_2$ ($\omega(E)=2$) cerrados incondicionalmente, la Secci\'on 8.166 ataca las cajas residuales de $c = 2$ fuera de $G^2 < P$ en el nivel triprimo $N_3$, combinando la geometr\'ia de $(F^2+1)^2 \le 4DG'$ con las cotas de soporte compuesto impar ($D \ge 221$, $D \ge 425$, $D \ge 24\,521$).
+
+\medskip\noindent\textbf{Enunciado completo del Teorema \#1571.}\par\smallskip\noindent
+\textit{Se verifican simult\'aneamente:}
+\begin{enumerate}
+\item \textit{Para todo $K \ge 1$ y $D, G', F > 0$ enteros tales que $(F^2 + 1)^2 \le 4 D G'$, $D \le G'$ y $G' < K F$, se tiene $F^2 + 1 \le 2 G'$, $F \le 2K - 1$, $D \le 2K^2 - K - 1$ y $G' \le 2K^2 - K - 1$.}
+\item \textit{Para $D, G', F > 0$ y $n_D \ge 0$ enteros:}
+\begin{itemize}
+\item[(a)] \textit{Si $(F^2+1)^2 \le 4DG'$ y $D \le G' < 11F$: $F \le 21$, $D, G' \le 230$; si $D \ge 221$ y $F$ es impar, entonces $F = 21$ y $221 \le D \le 230$; si $D \ge 425$, contradicci\'on.}
+\item[(b)] \textit{Si $(F^2+1)^2 \le 4D^2$ y $25D < 209F$: $F \le 16$, $D \le 133$, luego contradicci\'on si $D \ge 221$.}
+\item[(c)] \textit{Si $D^2 < 11F$ y $F \le 1478$: $D \le 127$, luego contradicci\'on si $D \ge 221$.}
+\item[(d)] \textit{Si $D < 11F$, $D \ge 24\,521$, $F^8 n_D < 20\,080 D^5$ y $n_D \ge 1$: contradicci\'on.}
+\end{itemize}
+\end{enumerate}
+
+\medskip\noindent\textbf{Motores estructurales desarrollados en esta demostraci\'on:}
+\begin{itemize}
+\item \textbf{Motor 1:} \path{optimalidad_universal_cota_parametrica_1571}, que prueba que las tres cotas de (1) se alcanzan simult\'aneamente para todo $K \ge 2$.
+\item \textbf{Motor 2:} \path{igualdad_exacta_punto_F21_D221_1571}, que certifica la igualdad $(21^2+1)^2 = 4\cdot 221^2$ y $D \ge 213$ para $G' \le 230$.
+\item \textbf{Motor 3:} \path{mejora_umbral_cuartico_D16259_1571}, que rebaja el umbral de cierre de (2d) desde $24\,521$ hasta el valor \'optimo $D \ge 16\,259$.
+\item \textbf{Motor 4:} \path{optimalidad_exacta_ramas_negativa_y_cuadratica_1571}, con testigos fronterizos $(133, 16)$ y $(127, 1478)$.
+\item \textbf{Motor 5:} \path{necesidad_hipotesis_1571}, con contraejemplos sin $D \le G'$ y sin $n_D \ge 1$.
+\end{itemize}
+
+\medskip\noindent\textbf{Delimitaci\'on honesta del alcance.} El Teorema \#1571 cierra incondicionalmente el sector $D \le G' < 11F$ para $D \ge 425$ y las cuatro ramas de Subcaso A de la Secci\'on 8.166 (dejando el punto impar $F = 21$ en $221 \le D \le 230$ cuando $4 \nmid \delta$). No cierra por s\'i solo la totalidad de $N_3$ ni resuelve el problema global $9/9$ para centros con $\omega(E) \ge 4$.
+
+\section{Paso 1: Colapso param\'etrico universal y optimalidad para $K \ge 2$ (Parte 1 y Motor 1)}
+
+Sean $K \ge 1$ y $D, G', F > 0$ enteros con $(F^2 + 1)^2 \le 4 D G'$, $D \le G'$ y $G' < K F$.
+\begin{enumerate}
+\item \textbf{Extracci\'on de ra\'ices:} como $D \le G'$ y $4 G' > 0$, se obtiene $(F^2 + 1)^2 \le 4 D G' \le 4 (G')^2 = (2 G')^2$. Si fuera $2 G' < F^2 + 1$, al ser $2 G' \ge 0$ resultar\'ia $(2 G')^2 < (F^2 + 1)^2$, contradicci\'on; luego $F^2 + 1 \le 2 G'$.
+\item \textbf{Acotaci\'on lineal en $F$:} combinando $F^2 + 1 \le 2 G'$ con $G' < K F$ resulta $F^2 + 1 \le 2 G' \le 2 K F - 2 < 2 K F$. Si fuera $F \ge 2K$, multiplicando por $F > 0$ se tendr\'ia $F^2 \ge 2 K F$, contradiciendo $F^2 + 1 < 2 K F$. Por tanto $F \le 2K - 1$.
+\item \textbf{Acotaci\'on cuadr\'atica en $G'$ y $D$:} como $K \ge 1$ y $F \le 2K - 1$, tenemos
+\[
+D \le G' \le K F - 1 \le K(2K - 1) - 1 = 2K^2 - K - 1.
+\]
+\end{enumerate}
+
+\noindent\textbf{Optimalidad universal (Motor 1):} obs\'ervese primero el caso l\'imite $K = 1$: la Parte 1 impone $F \le 1$ y $D, G' \le 2\cdot 1^2 - 1 - 1 = 0$, lo cual es incompatible con $D > 0$, cerrando de inmediato el sector $D \le G' < F$. Para todo $K \ge 2$, fijemos $F = 2K - 1$ y $M = 2K^2 - K - 1$. Entonces $F > 0$, $M = K(2K - 1) - 1 = K F - 1 < K F$ y $M \ge 2\cdot 4 - 2 - 1 = 5 > 0$. Adem\'as,
+\[
+2M - (F^2 + 1) = (4K^2 - 2K - 2) - (4K^2 - 4K + 2) = 2K - 4 \ge 0,
+\]
+por lo que $F^2 + 1 \le 2M$ y, elevando al cuadrado, $(F^2 + 1)^2 \le 4 M^2$. En el primer valor no vac\'io $K = 2$ se alcanza la igualdad exacta $2M = F^2 + 1 = 10$ con $(D, G', F) = (5, 5, 3)$. Para todo $K \ge 2$, la terna $(M, M, 2K-1)$ alcanza simult\'aneamente las tres cotas de la Parte 1:
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{$K$} & \textbf{Tope $F = 2K-1$} & \textbf{Tope $M = 2K^2-K-1$} & \textbf{$F^2 + 1$} & \textbf{$2M$} \\
+\hline
+$2$ & $3$ & $5$ & $10$ & $10$ (igualdad) \\
+$5$ & $9$ & $44$ & $82$ & $88$ \\
+$8$ & $15$ & $119$ & $226$ & $238$ \\
+$11$ & $21$ & $230$ & $442$ & $460$ \\
+$15$ & $29$ & $434$ & $842$ & $868$ \\
+\hline
+\end{tabular}
+\tablacaption{Evaluaci\'on exacta del colapso param\'etrico y sus testigos de optimalidad $(M, M, 2K-1)$.}
+\end{center}
+
+\section{Paso 2: Especializaci\'on $K = 11$ y el punto \'unico $F = 21$ (Parte 2a y Motor 2)}
+
+Con $K = 11$, el Paso 1 entrega $F \le 21$, $D \le 230$ y $G' \le 230$. Si $D \ge 425$, la contradicci\'on con $D \le 230$ es inmediata. Si $D \ge 221$ y $F$ es impar, entonces $F$ no puede ser $\le 19$, pues $19 \cdot 11 = 209 < 221 \le D \le G' < 11F$ dar\'ia $221 < 209$, imposible; luego necesariamente $F = 21$ y $221 \le D \le 230$.
+
+En $F = 21$, el Motor 2 (\path{igualdad_exacta_punto_F21_D221_1571}) revela una coincidencia aritm\'etica notable:
+\[
+21^2 + 1 = 442 = 2 \cdot 221 \implies (21^2 + 1)^2 = 195\,364 = 4 \cdot 221^2.
+\]
+Por consiguiente, $(D, G', F) = (221, 221, 21)$ realiza la igualdad exacta $(F^2 + 1)^2 = 4 D G'$ con $221 < 231 = 11\cdot 21$, mientras que $(230, 230, 21)$ realiza el extremo superior $D = G' = 230$. M\'as generalmente, para cualquier par $(D, G')$ con $G' \le 230$ y $195\,364 \le 4 D G'$, se tiene $920 D \ge 195\,364$, de donde $D \ge 213$ (pues $920 \cdot 212 = 195\,040 < 195\,364 < 195\,960 = 920 \cdot 213$).
+
+Adem\'as, al inspeccionar los diez enteros de la caja residual $221 \le D \le 230$ bajo el filtro de soporte compuesto impar de $N_3$ (todo divisor primo de $D$ es $\equiv 1 \pmod 4$ y $D$ es compuesto):
+\begin{itemize}
+\item $222, 224, 226, 228, 230$ son pares (descartados por paridad);
+\item $225 = 3^2 \cdot 5^2$ es m\'ultiplo de $3 \equiv 3 \pmod 4$ (descartado);
+\item $223$, $227$ y $229$ son primos (no son soporte compuesto impar);
+\item \'unicamente $D = 221 = 13 \cdot 17$ es compuesto impar con todos sus factores primos congruentes con $1 \pmod 4$.
+\end{itemize}
+As\'i, el Teorema \#1571 reduce toda la caja residual impar de (2a) en soporte compuesto de $N_3$ a un solo candidato aritm\'etico: $(D, F) = (221, 21)$.
+
+\section{Paso 3: Cierres de las ramas negativa, cuadr\'atica y cu\'artica (Partes 2b--2d y Motores 3--4)}
+
+\begin{enumerate}
+\item \textbf{Rama negativa (2b):} de $(F^2+1)^2 \le 4D^2 = (2D)^2$ se obtiene $F^2 + 1 \le 2D$. Multiplicando por $25$ y usando $25D < 209F$ resulta $25(F^2 + 1) \le 50D < 418F$. Si fuera $F \ge 17$, tendr\'iamos $25 F^2 \ge 425 F > 418 F$, contradicci\'on; luego $F \le 16$ y $25D \le 209 \cdot 16 - 1 = 3343$, de donde $D \le \lfloor 3343 / 25 \rfloor = 133$, incompatible con $D \ge 221$. El Motor 4 certifica que $(D, F) = (133, 16)$ satisface todas las hip\'otesis ($257^2 = 66\,049 \le 70\,756 = 4\cdot 133^2$ y $25\cdot 133 = 3325 < 3344 = 209\cdot 16$), probando optimalidad exacta.
+\item \textbf{Subcaso A cuadr\'atico (2c):} de $D^2 < 11F$ y $F \le 1478$ resulta $D^2 < 11 \cdot 1478 = 16\,258$. Como $128^2 = 16\,384 > 16\,258$, se tiene $D \le 127$, incompatible con $D \ge 221$. El testigo $(D, F) = (127, 1478)$ cumple $127^2 = 16\,129 < 16\,258$, certificando optimalidad exacta.
+\item \textbf{Rama cu\'artica (2d) y refuerzo \'optimo (Motor 3):} bajo $D < 11F$, $F^8 n_D < 20\,080 D^5$ y $n_D \ge 1$, como $D > 0$ se tiene $D^5 < (11F)^5 = 161\,051 F^5$. Multiplicando por $20\,080 > 0$ resulta
+\[
+(F^3 n_D) F^5 = F^8 n_D < 20\,080 D^5 < 20\,080 \cdot 161\,051 F^5 = 3\,233\,904\,080 F^5.
+\]
+Cancelando el factor estrictamente positivo $F^5 > 0$ se obtiene la cota c\'ubica exacta
+\[
+F^3 n_D < 3\,233\,904\,080.
+\]
+En (2d), $D \ge 24\,521$ junto con $D < 11F$ obliga a $11F \ge 24\,522$, es decir $F \ge 2230$, y como $n_D \ge 1$ resulta $F^3 n_D \ge 2230^3 = 11\,089\,567\,000 > 3\,233\,904\,080$, contradicci\'on. El Motor 3 (\path{mejora_umbral_cuartico_D16259_1571}) observa que
+\[
+1478^3 = 3\,228\,667\,352 < 3\,233\,904\,080 < 3\,235\,225\,239 = 1479^3,
+\]
+por lo que basta $F \ge 1479$, garantizado ya por $D \ge 11 \cdot 1478 + 1 = 16\,259$. Esto rebaja el umbral de cierre en $8262$ unidades hasta su m\'inimo entero exacto.
+\end{enumerate}
+
+\section{Paso 4: Necesidad de hip\'otesis y mapa completo de cierres (Motor 5)}
+
+El Motor 5 (\path{necesidad_hipotesis_1571}) demuestra que las hip\'otesis estructurales no pueden suprimirse:
+\begin{itemize}
+\item \textbf{Sin $D \le G'$ en (1):} para $K = 11$, la terna $(D, G', F) = (245, 241, 22)$ satisface
+\[
+(F^2 + 1)^2 = (22^2 + 1)^2 = 485^2 = 235\,225 \le 236\,180 = 4 \cdot 245 \cdot 241 = 4 D G',
+\]
+junto con $G' = 241 < 242 = 11 \cdot 22 = K F$, pero viola $D \le G'$ ($245 > 241$) y rompe la cota $F \le 21$ ($F = 22$).
+\item \textbf{Sin $n_D \ge 1$ en (2d):} para $(D, F, n_D) = (24\,521, 2230, 0)$, se cumplen $24\,521 < 24\,530 = 11\cdot 2230$ y $F^8 \cdot 0 = 0 < 20\,080 \cdot 24\,521^5$, sin contradicci\'on.
+\end{itemize}
+
+La Tabla 2 sintetiza las cuatro ramas de la Parte (2) del Teorema \#1571 junto con sus testigos exactos de optimalidad y el umbral mejorado del Motor 3:
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{2.9cm}|p{3.2cm}|p{2.6cm}|p{5.3cm}|}
+\hline
+\textbf{Subrama} & \textbf{Cota / Cierre} & \textbf{Testigo exacto} & \textbf{Observaci\'on estructural en $N_3$} \\
+\hline
+(2a) $D \le G' < 11F$ & $F \le 21$, $D, G' \le 230$; $D \ge 425 \Rightarrow \bot$ & $(221, 221, 21)$ y $(230, 230, 21)$ & \'Unico punto impar en $D \ge 221$: $F = 21$; cierra toda la rama $4 \mid \delta$. \\
+(2b) Rama negativa & $F \le 16$, $D \le 133$; $D \ge 221 \Rightarrow \bot$ & $(D, F) = (133, 16)$ & Cierra incondicionalmente el soporte compuesto impar ($D \ge 221$). \\
+(2c) Cuadr\'atica & $D \le 127$; $D \ge 221 \Rightarrow \bot$ & $(D, F) = (127, 1478)$ & Cierra el Subcaso A cuadr\'atico en $F \le 1478$. \\
+(2d) Cu\'artica & $D \ge 24\,521 \Rightarrow \bot$ (Motor 3: $D \ge 16\,259$) & $1478^3 < C < 1479^3$ & Cierra toda hipotenusa cuadrada compuesta sin caja residual. \\
+\hline
+\end{tabular}
+\tablacaption{Mapa completo de cierres y testigos de optimalidad en las cuatro ramas de la Parte (2).}
+\end{center}
+
+\section{Paso 5: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+
+El paquete consta de dos m\'odulos Lean 4.36.0 + Mathlib compilados en serie (\path{LEAN_NUM_THREADS=1}, \path{-j 1}, \path{LEAN_ACTIVOS: 0}):
+\begin{itemize}
+\item \path{Teorema1571ColapsoCajasSubcasoA.lean}: extracto fiel (l\'ineas 1--149) del m\'odulo \path{FORMAL_N3/CajasResiduales_C2_8_166.lean}, con \path{EXIT_CODE_1 = 0}.
+\item \path{Teorema1571ColapsoCajasSubcasoAVerificado.lean}: importa el extracto y certifica los Motores 1--5 y \path{teorema_1571_maestro}, con \path{EXIT_CODE_2 = 0}.
+\end{itemize}
+El script independiente \path{PRUEBAS/verificar_teorema_1571_sympy.py} (SymPy 1.14.0) confirm\'o \path{ALL_OK} en aritm\'etica exacta sobre los cinco bloques de control:
+\begin{itemize}
+\item las identidades simb\'olicas $2M - (F^2+1) = 2K - 4$ y $KF - M = 1$ para $F = 2K-1$ y $M = 2K^2-K-1$;
+\item la igualdad $(21^2+1)^2 = 442^2 = 195\,364 = 4 \cdot 221^2$ y el techo $D \ge \lceil 195\,364 / 920 \rceil = 213$;
+\item los cubos exactos $1478^3 = 3\,228\,667\,352 < 3\,233\,904\,080 < 3\,235\,225\,239 = 1479^3$ y el umbral $11\cdot 1478 + 1 = 16\,259$;
+\item las fronteras exactas $(133, 16)$ en (2b), $(127, 1478)$ en (2c) y el contraejemplo $(245, 241, 22)$ en $K = 11$.
+\end{itemize}
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{5.5cm}|p{5.7cm}|p{3.8cm}|}
+\hline
+\textbf{Declaraci\'on Lean 4} & \textbf{Papel en la demostraci\'on} & \textbf{Axiomas (\path{#print axioms})} \\
+\hline
+\path{colapso_cajas_residuales_SubcasoA_y_sector_D_le_Gp_c2_8_166} & Teorema \#1571 oficial (Pasos 1--3). & \path{propext, Classical.choice, Quot.sound} \\
+\path{optimalidad_universal_cota_parametrica_1571} & Motor 1: optimalidad para todo $K \ge 2$ (Paso 1). & \path{propext, Classical.choice, Quot.sound} \\
+\path{igualdad_exacta_punto_F21_D221_1571} & Motor 2: punto $(221,221,21)$ y $D \ge 213$ (Paso 2). & \path{propext, Classical.choice, Quot.sound} \\
+\path{mejora_umbral_cuartico_D16259_1571} & Motor 3: umbral \'optimo $D \ge 16\,259$ (Paso 3). & \path{propext, Classical.choice, Quot.sound} \\
+\path{optimalidad_exacta_ramas_negativa_y_cuadratica_1571} & Motor 4: fronteras $(133,16)$ y $(127,1478)$ (Paso 3). & \path{propext, Classical.choice, Quot.sound} \\
+\path{necesidad_hipotesis_1571} & Motor 5: contraejemplos (Paso 4). & \path{propext, Classical.choice, Quot.sound} \\
+\path{teorema_1571_maestro} & S\'intesis unificada del paquete (Pasos 1--4). & \path{propext, Classical.choice, Quot.sound} \\
+\hline
+\end{tabular}
+\tablacaption{Resumen de declaraciones certificadas y axiomas en Lean 4.36.0 + Mathlib.}
+\end{center}
+
+\medskip\noindent\textbf{Cierre de alcance honesto.} Todas las declaraciones compiladas exhiben \path{0 sorry}, \path{0 sorryAx}, ausencia de \path{native_decide} y dependencia exclusiva de axiomas est\'andar de Lean 4. El Teorema \#1571 cierra incondicionalmente las cuatro ramas de Subcaso A y el sector $D \le G' < 11F$ para $D \ge 425$ en la Secci\'on 8.166; el cierre global del nivel triprimo $N_3$ y del problema $9/9$ con $\omega(E) \ge 4$ permanecen abiertos en MILO.
+
+\end{document}

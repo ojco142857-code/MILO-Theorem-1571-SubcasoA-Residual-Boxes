@@ -1,0 +1,41 @@
+VERIFICACION FORMAL FINAL EN LEAN 4.36.0 + MATHLIB
+==================================================
+Teorema #1571 de MILO — colapso_cajas_residuales_SubcasoA_y_sector_D_le_Gp_c2_8_166 (Seccion 8.166)
+Autor: Guillermo Antonio Rojas Aviles (MILO, Honda, Tolima, Colombia)
+Fecha local (Honda, Tolima): 2026-12-22 17:02:00
+Toolchain: leanprover/lean4:v4.36.0
+Fuente en proyecto: FORMAL_N3/CajasResiduales_C2_8_166.lean (lineas 43-149)
+
+1. EJECUCION EN SERIE (LEAN_NUM_THREADS=1, -j 1)
+------------------------------------------------
+- Modulo 1: Teorema1571ColapsoCajasSubcasoA.lean -> EXIT_CODE_1: 0
+- Modulo 2: Teorema1571ColapsoCajasSubcasoAVerificado.lean -> EXIT_CODE_2: 0
+- Errores: 0 | Advertencias: 0 | sorry: 0 | sorryAx: 0 | native_decide: 0
+- Procesos Lean activos al cierre (LEAN_ACTIVOS): 0
+
+2. AXIOMAS CERTIFICADOS (#print axioms)
+---------------------------------------
+- CuadradosMagicos3x3.Nivel3.Seccion8_166.colapso_cajas_residuales_SubcasoA_y_sector_D_le_Gp_c2_8_166
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema1571.optimalidad_universal_cota_parametrica_1571
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema1571.igualdad_exacta_punto_F21_D221_1571
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema1571.mejora_umbral_cuartico_D16259_1571
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema1571.optimalidad_exacta_ramas_negativa_y_cuadratica_1571
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema1571.necesidad_hipotesis_1571
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema1571.teorema_1571_maestro
+    [propext, Classical.choice, Quot.sound]
+
+3. VERIFICACION INDEPENDIENTE EN SYMPY
+--------------------------------------
+- Script: PRUEBAS/verificar_teorema_1571_sympy.py (SymPy 1.14.0)
+- Resultado: ALL_OK (optimalidad universal 2M-(F^2+1)=2K-4, igualdad 442^2=4*221^2,
+  umbral optimo 1478^3 < 3233904080 < 1479^3 -> D >= 16259, fronteras (133,16) y (127,1478)).
+
+4. ESTADO FINAL
+---------------
+CERTIFICADO INCONDICIONALMENTE EN LEAN 4.36.0 + MATHLIB (EXCLUSIVAMENTE AXIOMAS ESTANDAR).

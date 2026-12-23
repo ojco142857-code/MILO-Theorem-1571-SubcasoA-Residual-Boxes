@@ -1,0 +1,24 @@
+﻿=== VERIFICACION FORMAL LEAN 4.36.0 + MATHLIB — TEOREMA #1571 DE MILO ===
+FECHA_LOCAL_HONDA: 2026-12-22 17:00:20
+MODULO_1: Teorema1571ColapsoCajasSubcasoA.lean
+'CuadradosMagicos3x3.Nivel3.Seccion8_166.colapso_cajas_residuales_SubcasoA_y_sector_D_le_Gp_c2_8_166' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_CODE_1: 0
+
+MODULO_2: Teorema1571ColapsoCajasSubcasoAVerificado.lean
+'CuadradosMagicos3x3.Nivel3.Seccion8_166.colapso_cajas_residuales_SubcasoA_y_sector_D_le_Gp_c2_8_166' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.Teorema1571.optimalidad_universal_cota_parametrica_1571' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.Teorema1571.igualdad_exacta_punto_F21_D221_1571' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema1571.mejora_umbral_cuartico_D16259_1571' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema1571.optimalidad_exacta_ramas_negativa_y_cuadratica_1571' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.Teorema1571.necesidad_hipotesis_1571' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema1571.teorema_1571_maestro' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE_2: 0
+LEAN_ACTIVOS: 0
